@@ -11,3 +11,11 @@ def get_tasks():
 
 def get_tasks_by_status(status):
     return [task for task in tasks if task["status"] == status]
+
+def complete_task(task_id):
+    for task in tasks:
+        if task["id"] == task_id:
+            task["status"] = "done"
+            return True
+
+    return False
